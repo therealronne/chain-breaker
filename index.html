@@ -87,9 +87,9 @@
         .sort((a, b) => b.date.localeCompare(a.date));
 
       if (slips.length === 0) {
-        // Never slipped — count from first logged day
+        // Never slipped — count clean days inclusive of the first logged day
         const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
-        return sorted.length ? diffDays(sorted[0].date, t) : 0;
+        return sorted.length ? diffDays(sorted[0].date, t) + 1 : 0;
       }
 
       return diffDays(slips[0].date, t);
